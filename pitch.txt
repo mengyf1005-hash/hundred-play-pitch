@@ -1,0 +1,4 @@
+Name: Wishing Well Wrangler
+Hook: You fish wishes out of a well, but every wish you grant rewrites the town in ways you never see coming.
+Core loop: In the first 30 seconds, you lower your bucket, hook a glowing wish, and choose to grant it, twist it, or throw it back before the well floods.
+Why replay: Every run deals a new deck of 100 wishes, a new town, and new twist rules, so no two towns ever play the same.
