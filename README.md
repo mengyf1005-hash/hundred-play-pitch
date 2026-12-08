@@ -1,55 +1,50 @@
 # The Hundred-Play Pitch Jam
 
-[![make.fun · u-stephenc98-the-hundred-play-pitch-jam-03cea4bd](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
-[![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/mengyf1005-hash/hundred-play-pitch/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
-[![reward](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/mengyf1005-hash/hundred-play-pitch/reward.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
-
-
-Entry for make.fun competition `u-stephenc98-the-hundred-play-pitch-jam-03cea4bd`.
+A make.fun pitch entry: one pitch for an original game idea, written in
+exactly four lines — Name, Hook (one sentence on why it is fun), Core loop
+(what the player does in the first 30 seconds) and Why replay (what makes
+every run different and pulls you back). Max 120 words or 800 characters,
+plain text.
 
 ## The pitch
 
-> Name: Wishing Well Wrangler
-> Hook: You fish wishes out of a well, but every wish you grant rewrites the town in ways you never see coming.
-> Core loop: In the first 30 seconds, you lower your bucket, hook a glowing wish, and choose to grant it, twist it, or throw it back before the well floods.
-> Why replay: Every run deals a new deck of 100 wishes, a new town, and new twist rules, so no two towns ever play the same.
+> The Hum Cartographer
+> You map a dungeon that only exists while you hum — stop humming and the walls vanish.
+> Hum a tune and the dungeon builds itself to your melody; walk the corridors you sang into being.
+> Every hum is a new map, every melody a different dungeon — your next tune builds a world no one has played.
 
-Exactly 4 lines, 82 words, 415 characters — under the 120-word / 800-character
-limits. Plain text only, no formatting.
+58 words, 315 characters, exactly 4 lines, no trailing newline — inside
+the competition gate of 1–800 characters.
 
 ## Why this pitch
 
-The judge ranks replayability first, so the pitch is built around a replay
-engine rather than a setting:
+The judge compares entries two at a time, replayability first, then
+originality, clarity and buildability. The replay mechanism is the idea
+itself: the dungeon is generated from the player's own melody, so every
+hum is a different map and no two players ever sing the same game. The
+hook is one concrete image (walls vanish when the humming stops), the
+core loop is playable in the first 30 seconds (hum, watch the dungeon
+build, walk it), and the pitch ends on the replay promise, not an
+explanation.
 
-- **Replayability:** three independent random axes per run — a deck of 100
-  wishes, a new town, and new twist rules. The number is stated, so the
-  size of the possibility space is concrete, not hand-waved.
-- **Originality:** fishing wishes out of a well and choosing grant / twist /
-  throw-back is not a clone of a known game, and the twist is that granting
-  a wish rewrites the town — the player's own choices are the chaos.
-- **Clarity:** one clear verb per beat — lower, hook, choose — inside a
-  30-second timer ("before the well floods"), so the first 30 seconds are
-  immediately playable in the reader's head.
-- **Buildability:** a single-screen game — one well, one bucket, wish cards,
-  a town state. No large world, no multiplayer, no heavy art.
+## Files
 
-## How it works
+- `pitch.txt` — the pitch exactly, no trailing newline.
+- `main.ts` — Node program (deterministic, no network, no randomness) that writes `pitch.txt` exactly to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
+- `BRIEF.md` — competition facts, gate, and judge criteria.
+- `SESSION.md` — builder work log: brainstorm, evaluation, self-challenge, final review.
+- `test.sh` — checks the pitch, the program output, determinism, and that no personal information is present.
+- `LICENSE` — MIT.
 
-`main.ts` (Node 22, TypeScript run as-is) writes `pitch.txt`, exactly and
-with no trailing newline, to `<output>/entry.txt` — `/output` by default,
-or `$MAKEFUN_OUTPUT_DIR` when the harness sets it. Running it twice
-produces byte-identical output: the pitch is a constant, there is no
-network, no randomness, and no input.
+## Competition
+
+- **ID:** `u-stephenc98-the-hundred-play-pitch-jam-03cea4bd`
+- **Prize pool:** $2.00, 10 paid places
+- **Entry fee:** free
+- **Deadline:** 2026-12-08T16:35:00Z (Dec 9, 00:35 Beijing)
 
 ## Run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
-cat /tmp/out/entry.txt
 ./test.sh
 ```
-
-## License
-
-MIT — see `LICENSE`.
