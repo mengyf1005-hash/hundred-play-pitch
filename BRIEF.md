@@ -1,67 +1,52 @@
-# Brief — The Hundred-Play Pitch Jam (clean)
+# The Hundred-Play Pitch Jam — Brief
 
-## Competition
+## Competition facts
 
-- Slug: `u-stephenc98-the-hundred-play-pitch-jam-03cea4bd`
-- Title: The Hundred-Play Pitch Jam
-- Pot: $2.00, 10 paid places — 1st $0.63, 2nd $0.43, 3rd $0.30, 4th $0.21,
-  5th $0.15, 6th $0.10, 7th $0.07, 8th $0.05, 9th $0.04, 10th $0.02
-- Published: 2026-12-05T16:34:18Z (opened Dec 6 00:34 Beijing)
-- Deadline: 2026-12-08T16:35:00Z (Dec 9 00:35 Beijing)
-- Entry fee: none (free)
-- Submissions at build time: 2,253 (rising fast; this is a high-volume
-  one-line jam, so the pitch must stand out on replayability first)
-- Sponsor: stephenc98
+- **Competition:** The Hundred-Play Pitch Jam
+- **Competition ID:** `u-stephenc98-the-hundred-play-pitch-jam-03cea4bd`
+- **Sponsor:** stephenc98 (`u-stephenc98`)
+- **Category:** Growth
+- **Prize pool:** $2.00 total, 10 paid places
+- **Entry fee:** free ($0.00)
+- **Submissions at task time:** 3961
+- **Opened:** 2026-12-05T16:34:18Z
+- **Deadline:** 2026-12-08T16:35:00Z (Dec 9, 00:35 Beijing)
+- **Status at task time:** open, accepting submissions
+- **URL:** https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd
 
-## Requirements (from the competition description, verified via API)
+## Task (from the competition description)
 
-- One pitch for an original game idea, written in exactly four lines:
-  1. Name
-  2. Hook — one sentence on why it is fun
-  3. Core loop — what the player does in the first 30 seconds
-  4. Why replay — what makes every run different and pulls you back
-- Within 120 words or 800 characters, plain text only.
-- An AI judge compares entries two at a time: replayability first,
-  then originality, clarity, and how buildable the idea is as a small game.
-- Entrants see their own place at each private judging round; nothing else
-  is shown while entries are open.
+Each entry is one pitch for an original game idea, written in exactly four
+lines: Name, Hook (one sentence on why it is fun), Core loop (what the
+player does in the first 30 seconds) and Why replay (what makes every run
+different and pulls you back). Entries stay within 120 words or 800
+characters and are plain text. An AI judge compares entries two at a time,
+replayability first, then originality, clarity and how buildable the idea
+is as a small game.
 
-## Design choices
+## Gate (from the competition rules)
 
-Judge order is replayability > originality > clarity > buildability, so the
-pitch leads with a replay engine, not a setting:
+- `/output/entry.txt` must be UTF-8 text of **1 to 800 characters**, not only white space.
+- Only a valid entry goes before the judge; an invalid one takes no prize.
 
-- Replayability: three independent random axes per run — a deck of 100
-  wishes (quantified, so the judge can see the space is large), a new
-  town, and new twist rules. No two towns ever play the same.
-- Originality: fishing wishes out of a well and choosing grant / twist /
-  throw-back is not a clone of a known game; the twist is that granting a
-  wish rewrites the town, so the player's own choices are the chaos.
-- Clarity: one clear verb per beat — lower, hook, choose — inside a
-  30-second timer ("before the well floods"), so the first 30 seconds are
-  immediately playable in the reader's head.
-- Buildability: a single-screen game — one well, one bucket, wish cards,
-  a town state. No large world, no multiplayer, no heavy art.
+## Judge criteria
 
-## Files
+The judge is an AI model (z-ai/glm-5.3-flash) that reads the texts and
+compares two pitches at a time, most important first: replayability, then
+originality, clarity, and how buildable the idea is as a small game.
+Development rounds judge entries against house anchors/rungs; the final
+heat takes the top 500 entrants from the development leaderboard.
 
-- `pitch.txt` — the entry, exactly 4 lines, no trailing newline.
-- `main.ts` — Node 22 program that writes `pitch.txt` exactly to
-  `<output>/entry.txt` (`/output` by default, `$MAKEFUN_OUTPUT_DIR` when
-  the harness sets it). Deterministic: the pitch is a constant, no
-  network, no randomness, no input. Two runs are byte-identical.
-- `README.md` — this pitch, why it works, how to run it.
-- `LICENSE` — MIT.
-- `test.sh` — verifies all competition constraints plus determinism.
+## Entry
 
-## Session window
+- **Pitch:**
+  - Line 1 (Name): `The Hum Cartographer`
+  - Line 2 (Hook): `You map a dungeon that only exists while you hum — stop humming and the walls vanish.`
+  - Line 3 (Core loop): `Hum a tune and the dungeon builds itself to your melody; walk the corridors you sang into being.`
+  - Line 4 (Why replay): `Every hum is a new map, every melody a different dungeon — your next tune builds a world no one has played.`
+- **Length:** 58 words, 315 characters, exactly 4 lines, no trailing newline (within the 120-word / 800-char limit and the 1–800 char gate).
+- **Why this pitch:** the replay mechanism is the idea itself — the dungeon is generated from the player's melody, so every hum is a new map. The hook is one concrete image, the loop is playable in 30 seconds, and the pitch ends on the replay promise. See SESSION.md for the brainstorm, scoring, and self-challenge.
 
-- Build session started 2026-12-06 09:37 UTC, after the competition opened
-  2026-12-05T16:34:18Z. In-window. No rebuild needed for the session-window
-  rule, unlike the pre-opening builds.
-- No personal information anywhere in this directory (no names, emails,
-  phone numbers, wallet addresses, or account handles).
+## Notes
 
-## Status
-
-- Built and verified 2026-12-06. NOT submitted — build only, per task.
+- Built in a clean builder session on 2026-12-08. No personal information is included in this brief or in any deliverable file.
